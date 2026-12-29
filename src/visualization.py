@@ -15,7 +15,8 @@ import matplotlib.patches as patches
 from matplotlib.patches import Polygon
 import numpy as np
 
-from geometry_v4 import compute_model4_routing, compute_curved_ribbon_outline
+from rf_calc import calc_microstrip_z0
+from antenna_geometry import compute_model4_routing, compute_curved_ribbon_outline
 try:
     from geometry_v5 import compute_model5_routing
 except ImportError:
@@ -1004,17 +1005,10 @@ def plot_geometry(params, filename="data/geometry_iso.png"):
             facecolor='#F1C40F', edgecolor='#B7770D', lw=1.2, zorder=5
         ))
 
-        # 5. Reference planes RP2 and RP3
+        # 5. Reference planes RP2 and RP3 (lines only, without overlapping labels)
         ax_det.axhline(y_junc_b, color='darkgoldenrod', linestyle='--', lw=1.2, zorder=6)
-        ax_det.text(3.5, y_junc_b, "Plane RP2 (transformer terminal)", color='darkgoldenrod',
-                    fontsize=9.5, fontweight='bold', va='center')
-
         ax_det.axhline(y_b, color='brown', linestyle='--', lw=1.2, zorder=6)
-        ax_det.text(3.5, y_b, "Patch edge", color='brown', fontsize=9.5, fontweight='bold', va='center')
-
         ax_det.axhline(y_b + inset_b, color='red', linestyle='--', lw=1.2, zorder=6)
-        ax_det.text(3.5, y_b + inset_b, "Plane RP3 (patch input)", color='red',
-                    fontsize=9.5, fontweight='bold', va='center')
 
         # Dimensions and arrows
         # Width dimension w_feed
@@ -1028,7 +1022,8 @@ def plot_geometry(params, filename="data/geometry_iso.png"):
         y_mid_trans = (y_junc_b + y_b) / 2.0
         ax_det.annotate("", xy=(-w_T / 2.0, y_mid_trans), xytext=(w_T / 2.0, y_mid_trans),
                         arrowprops=dict(arrowstyle="<->", color="black", lw=1.2))
-        ax_det.text(1.6, y_mid_trans, rf"$w_T={w_T:.2f}\ \mathrm{{mm}}$" + "\n" + r"($Z_T \approx 119\ \Omega$)",
+        z_t_calc = calc_microstrip_z0(w_T, float(params.get('sub_h', 1.52)), float(params.get('eps_r', 4.3)))
+        ax_det.text(1.6, y_mid_trans, rf"$w_T={w_T:.2f}\ \mathrm{{mm}}$" + "\n" + rf"($Z_T \approx {z_t_calc:.1f}\ \Omega$)",
                     fontsize=9, ha='left', va='center', fontweight='bold',
                     bbox=dict(boxstyle="round,pad=0.2", fc="lightyellow", ec="goldenrod", alpha=0.95))
 

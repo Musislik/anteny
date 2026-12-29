@@ -26,6 +26,7 @@ venv/
 # Docker and editor
 .env
 .vscode/
+.obsidian/
 .idea/
 *.swp
 trash/
@@ -36,6 +37,7 @@ postpro/
 export/
 export/summary_m3.md
 kicad/
+results/urel-meas/
 
 # Safeguard for generated artifacts (in case they are created in the root directory)
 mesh.msh
@@ -46,6 +48,8 @@ config.json
 *.png
 !assets/
 !assets/*.png
+!docs/final-report/images/
+!docs/final-report/images/*.png
 *.gif
 *.pvd
 *.vtu
